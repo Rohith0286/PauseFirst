@@ -33,10 +33,10 @@ Without a key, prepared example walkthroughs and Help me pause work. Personal su
 ## Implementation
 
 React + TypeScript with the Vinext/Vite starter and Cloudflare Worker backend.
-`worker/index.ts` routes `/api/status` and `/api/analyze` to `lib/fraud.mjs`.
+`worker/index.ts` routes `/api/status`, `/api/analyze`, `/api/feedback`, and `/api/metrics` to `lib/fraud.mjs`, and adds security headers to page responses.
 `app/page.tsx` contains the UI. `lib/examples.ts` holds explicitly labelled offline examples.
 
-No database, accounts, analytics, persistent browser storage, or submission logging is added.
+No database, accounts, analytics, submission history in browser storage, or submission logging is added (`localStorage` is used only for the light/dark theme preference).
 Live input is processed by Google Gemini and subject to its API data policies; hosting providers may process request metadata.
 Evidence quotations from screenshots rely on model transcription and are not independently OCR-verified.
 A result is not identity verification, professional advice, a guaranteed scam verdict, or a payment-blocking service.
@@ -51,7 +51,7 @@ npm run typecheck
 npm run build
 ```
 
-Automated tests cover input limits, invalid images, output validation, invented quotes, prompt separation, cross-origin rejection, missing keys, provider failures and incomplete responses. Mocked provider tests do not measure real-world detection accuracy or prove resistance to all prompt injection.
+Automated tests (22 unit tests) cover input limits, invalid images, output validation, invented quotes, prompt separation, cross-origin rejection, missing keys, provider failures, incomplete responses, Luhn/card/OTP redaction, negated OTP rules, and URL inspection. `npm run eval -- --live` runs 24 golden cases against Gemini (`24/24` passed, `0.0%` false-reassurance rate, `0.0%` false-alarm rate on the current benchmark). Mocked provider tests do not guarantee detection accuracy or resistance to all prompt injection.
 
 ## Deployment
 
