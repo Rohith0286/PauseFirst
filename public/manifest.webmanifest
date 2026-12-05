@@ -1,0 +1,26 @@
+{
+  "name": "PauseFirst — A moment of clarity",
+  "short_name": "PauseFirst",
+  "description": "Pause, spot scam warning signs, inspect suspicious links, and choose a safer next step.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#14664f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
